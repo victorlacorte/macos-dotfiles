@@ -33,6 +33,21 @@ stow again from the new checkout. Client-specific values such as project trust
 belong in the private `~/.codex/config.toml`, which this repository does not
 manage. `agents/.codex/AGENTS.md` documents the plan handoff workflow.
 
+## Claude Code MCP servers
+
+Claude Code does not read MCP servers from `~/.claude/settings.json`. User
+scope servers live in `~/.claude.json`, which also holds Claude Code's own
+state, so this repository does not manage it. Add the servers once per
+machine:
+
+```sh
+claude mcp add --scope user chrome-devtools -- npx -y chrome-devtools-mcp@latest --isolated --headless
+claude mcp add --scope user --transport http linear https://mcp.linear.app/mcp
+claude mcp list
+```
+
+Remove a server with `claude mcp remove chrome-devtools --scope user`.
+
 ## Skills
 
 Install `jq` and the GitHub CLI (`gh skill`), and put `$HOME/.local/bin` on
