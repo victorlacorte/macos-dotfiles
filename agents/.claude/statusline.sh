@@ -1,7 +1,12 @@
 #!/bin/sh
-# Claude Code status line: "<model> (<effort>) | ctx <N>% used | <used>/<size> tokens".
-# Claude Code pipes session JSON on stdin; the context fields are null until
-# the first API response of a session (and again right after /compact).
+# Claude Code status line: "<model> (<effort>) | <used> tokens | <N>% used".
+#
+# Claude Code pipes session JSON on stdin. <used> is the input tokens currently
+# in context (including cache reads/writes). <N>% is Claude Code's own
+# used_percentage, which counts those same tokens against the auto-compact
+# window (falling back to the model's full window when none applies), so 100%
+# means auto-compaction is due; /context measures the same way. The context
+# fields are null until the first API response of a session.
 exec jq -r '
   def tokens:
     if . >= 1000000 then "\((. / 100000 | floor) / 10)M"
@@ -13,6 +18,6 @@ exec jq -r '
   | if $c.used_percentage == null then
       "\($model) | ctx -"
     else
-      "\($model) | ctx \($c.used_percentage | floor)% used |\(($c.total_input_tokens + $c.total_output_tokens) | tokens)/\($c.context_window_size | tokens) tokens"
+      "\($model) | \($c.total_input_tokens | tokens) tokens | \($c.used_percentage)% used"
     end
 '
