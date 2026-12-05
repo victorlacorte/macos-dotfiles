@@ -12,6 +12,18 @@ autoload -Uz compinit && compinit
 eval "$(~/.local/bin/mise activate zsh)"
 eval "$(starship init zsh)"
 
+# Stamp each submitted command line with the time it was run. Starship's time
+# module only reports when the prompt was drawn, so redraw the accepted line
+# with the current time as RPROMPT, then restore Starship's RPROMPT.
+_stamp_command_start_time() {
+  local saved_rprompt=$RPROMPT
+  RPROMPT='%F{8}%*%f'
+  zle .reset-prompt
+  zle -R
+  RPROMPT=$saved_rprompt
+}
+zle -N zle-line-finish _stamp_command_start_time
+
 # Pnpm
 source "$HOME/.config/completion-for-pnpm.zsh"
 
