@@ -1,5 +1,5 @@
 local M = {}
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 
 -- Escape values for :substitute using a # delimiter.
 -- The pattern is used with \V ("very nomagic"), so only delimiter and
