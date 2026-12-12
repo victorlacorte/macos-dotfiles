@@ -2,15 +2,13 @@ return {
   'ibhagwan/fzf-lua',
   dependencies = { 'nvim-tree/nvim-web-devicons' },
   opts = {
-    git = {
-      files = {
-        -- This is the default value
-        cmd = 'git ls-files --exclude-standard',
-      },
-    },
     grep = {
+      -- Also search dotfiles (.github/, .eslintrc, stow package dirs)
       hidden = true,
-      -- This is the default value concatenated with the git glob due to `hidden = true` above
+      -- fzf-lua's default rg_opts plus these globs:
+      --   !.git/: not gitignored, so `hidden` would search it
+      --   !node_modules/: rg only honors .gitignore inside a git repo
+      --   lockfiles: committed and huge, they flood the results
       rg_opts = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -g '!.git/' -g '!node_modules/' -g '!package-lock.json' -g '!pnpm-lock.yaml' -g '!yarn.lock' -e",
     },
     keymap = {
