@@ -53,6 +53,11 @@ path_prepend() {
 path_prepend "$HOMEBREW_PREFIX/sbin"
 path_prepend "$HOMEBREW_PREFIX/bin"
 
+# Where mise keeps installed tools and their shims. This is mise's default, set
+# explicitly so that mise and its shims always use the same directory, whatever
+# XDG_DATA_HOME is set to.
+export MISE_DATA_DIR="$HOME/.local/share/mise"
+
 # VOLTA_HOME="$HOME/.volta"
 # PNPM_HOME="$HOME/Library/pnpm"
 LDFLAGS="-L/opt/homebrew/opt/openssl@3/lib"
