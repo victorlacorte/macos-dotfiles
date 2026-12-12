@@ -11,7 +11,7 @@ return {
         else
           gitsigns.nav_hunk('next')
         end
-      end, { buffer = bufnr, desc = 'Next hunk' })
+      end, { buf = bufnr, desc = 'Next hunk' })
 
       vim.keymap.set('n', '[c', function()
         if vim.wo.diff then
@@ -19,13 +19,13 @@ return {
         else
           gitsigns.nav_hunk('prev')
         end
-      end, { buffer = bufnr, desc = 'Prev hunk' })
+      end, { buf = bufnr, desc = 'Prev hunk' })
 
-      vim.keymap.set('n', '<leader>ph', require('gitsigns').preview_hunk, { buffer = bufnr, desc = '[P]review [H]unk' })
+      vim.keymap.set('n', '<leader>ph', require('gitsigns').preview_hunk, { buf = bufnr, desc = '[P]review [H]unk' })
 
       vim.keymap.set('n', '<leader>vh', function()
         gitsigns.setqflist('all')
-      end, { buffer = bufnr, desc = '[V]iew hunks' })
+      end, { buf = bufnr, desc = '[V]iew hunks' })
     end,
   },
 }
