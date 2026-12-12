@@ -2,46 +2,7 @@ return {
   'saghen/blink.cmp',
   version = '1.*',
   dependencies = {
-    -- Snippet Engine
-    {
-      'L3MON4D3/LuaSnip',
-      version = 'v2.*',
-      build = (function()
-        -- Build Step is needed for regex support in snippets.
-        -- This step is not supported in many windows environments.
-        -- Remove the below condition to re-enable on windows.
-        if vim.fn.has('win32') == 1 or vim.fn.executable('make') == 0 then
-          return
-        end
-        return 'make install_jsregexp'
-      end)(),
-      opts = {},
-      dependencies = {
-        'rafamadriz/friendly-snippets',
-        -- 'MeanderingProgrammer/render-markdown.nvim',
-      },
-      config = function(_, opts)
-        if opts then
-          require('luasnip').config.setup(opts)
-        end
-
-        require('luasnip.loaders.from_vscode').lazy_load({
-          -- This is better than `exclude` as JS-related snippets add too many suggestions
-          include = {
-            'lua',
-            'markdown',
-          },
-        })
-
-        -- require('render-markdown').setup({
-        --   completions = { blink = { enabled = true } },
-        -- })
-
-        -- https://github.com/rafamadriz/friendly-snippets/wiki#extending-via-lazynvim
-        -- require('luasnip').filetype_extend('typescript', { 'tsdoc' })
-        -- require('luasnip').filetype_extend('javascript', { 'jsdoc' })
-      end,
-    },
+    'rafamadriz/friendly-snippets',
     'folke/lazydev.nvim',
     'moyiz/blink-emoji.nvim',
   },
@@ -71,9 +32,6 @@ return {
       --
       -- See :h blink-cmp-config-keymap for defining your own keymap
       preset = 'default',
-
-      -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
-      --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
     },
 
     appearance = {
@@ -96,9 +54,16 @@ return {
         'path',
         'lazydev',
         'emoji',
-        -- 'markdown',
       },
       providers = {
+        snippets = {
+          opts = {
+            -- JS-related snippets add too many suggestions
+            filter_snippets = function(filetype)
+              return filetype == 'lua' or filetype == 'markdown'
+            end,
+          },
+        },
         lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
         emoji = {
           module = 'blink-emoji',
@@ -121,7 +86,6 @@ return {
       },
     },
 
-    snippets = { preset = 'luasnip' },
 
     -- Blink.cmp includes an optional, recommended rust fuzzy matcher,
     -- which automatically downloads a prebuilt binary when enabled.
