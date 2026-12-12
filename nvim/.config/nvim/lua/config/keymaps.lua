@@ -25,6 +25,12 @@ vim.keymap.set('n', '<leader>yp', function()
   end
 end, { desc = 'Copy repo-relative path' })
 
+-- Builtin undo tree (`:help undotree`), loaded on first use
+vim.keymap.set('n', '<leader>u', function()
+  vim.cmd.packadd('nvim.undotree')
+  require('undotree').open()
+end, { desc = 'Toggle [U]ndotree' })
+
 -- Navigate the quickfix's content more easily
 vim.keymap.set('n', '<C-j>', '<cmd>cnext<CR>zz')
 vim.keymap.set('n', '<C-k>', '<cmd>cprev<CR>zz')
