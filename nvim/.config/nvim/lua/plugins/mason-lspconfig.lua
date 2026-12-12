@@ -21,9 +21,6 @@ return {
       'tailwindcss',
       'templ',
     },
-    automatic_enable = {
-      exclude = { 'ts_ls', 'vtsls' },
-    },
   },
   init = function()
     vim.lsp.enable('racket_ls')
