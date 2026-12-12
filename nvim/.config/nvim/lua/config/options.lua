@@ -63,9 +63,9 @@ vim.o.undofile = true
 vim.o.undodir = os.getenv('HOME') .. '/.vim/undodir'
 vim.o.swapfile = false
 
-vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+  desc = 'Highlight yanked and put text',
+  group = vim.api.nvim_create_augroup('highlight-yank-put', { clear = true }),
   callback = function()
     vim.hl.hl_op()
   end,
