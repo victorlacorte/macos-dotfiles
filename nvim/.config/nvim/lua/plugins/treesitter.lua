@@ -38,6 +38,7 @@ return {
       'css',
       'javascript',
       'jsdoc',
+      'styled',
       'typescript',
       'tsx',
 
