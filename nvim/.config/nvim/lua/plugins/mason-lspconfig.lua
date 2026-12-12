@@ -78,15 +78,6 @@ return {
         --  This is where a variable was first declared, or where a function is defined, etc.
         --  To jump back, press <C-t>.
 
-        -- map('<leader>gd', client.name ~= 'ts_ls' and require('fzf-lua').lsp_definitions or function()
-        --   local position_params = vim.lsp.util.make_position_params(0, 'utf-8')
-        --
-        --   client:exec_cmd({
-        --     command = '_typescript.goToSourceDefinition',
-        --     arguments = { vim.api.nvim_buf_get_name(0), position_params.position },
-        --   })
-        -- end, '[G]oto [D]efinition')
-
         map('<leader>gd', require('fzf-lua').lsp_definitions, '[G]oto [D]efinition')
 
         -- The following two autocommands are used to highlight references of the
