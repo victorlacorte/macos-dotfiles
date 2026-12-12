@@ -24,6 +24,8 @@ return {
         syntax_limit_b = 1024 * 50,
       },
     },
+    -- Use fzf-lua for vim.ui.select (code actions, `z=`, `:tselect`, ...)
+    ui_select = {},
   },
   init = function()
     local fzf = require('fzf-lua')
