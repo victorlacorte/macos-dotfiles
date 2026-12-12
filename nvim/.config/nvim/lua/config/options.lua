@@ -49,12 +49,6 @@ vim.o.scrolloff = 10
 -- See `:help 'confirm'`
 -- vim.o.confirm = true
 
--- Netrw is disabled through the oil plugin
--- vim.g.netrw_banner = 0
--- vim.g.netrw_keepdir = 0
--- vim.g.netrw_winsize = 30
--- vim.g.netrw_browse_split = 4
-
 -- Save undo history
 vim.o.undofile = true
 vim.o.undodir = os.getenv('HOME') .. '/.vim/undodir'

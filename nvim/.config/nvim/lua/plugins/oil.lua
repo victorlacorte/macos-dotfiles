@@ -10,7 +10,8 @@ return {
     },
   },
   dependencies = { 'nvim-tree/nvim-web-devicons' },
-  -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
+  -- `keys` would otherwise make this lazy, and oil must load at startup to
+  -- take over directory buffers (e.g. `nvim .`).
   lazy = false,
   keys = {
     { '<leader>pv', '<cmd>Oil<CR>', desc = 'Open file view' },
