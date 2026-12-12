@@ -41,9 +41,8 @@ return {
     },
 
     completion = {
-      -- By default, you may press `<c-space>` to show the documentation.
-      -- Optionally, set `auto_show = true` to show the documentation after a delay.
-      documentation = { auto_show = false, auto_show_delay_ms = 500 },
+      -- Press <c-space> on a selected item to show its documentation
+      documentation = { auto_show = false },
     },
 
     sources = {
@@ -74,13 +73,8 @@ return {
             return vim.tbl_contains({ 'gitcommit', 'markdown' }, vim.bo.filetype)
           end,
         },
-        -- markdown = {
-        --   name = 'RenderMarkdown',
-        --   module = 'render-markdown.integ.blink',
-        -- },
       },
     },
-
 
     -- Downloads a prebuilt Rust matcher for the pinned tag (typo tolerance,
     -- frecency); falls back to Lua with a warning. See :h blink-cmp-config-fuzzy
