@@ -21,7 +21,6 @@ return {
     },
   },
   init = function()
-    vim.lsp.enable('racket_ls')
     vim.lsp.enable('sourcekit')
     vim.lsp.enable('tsc')
 
