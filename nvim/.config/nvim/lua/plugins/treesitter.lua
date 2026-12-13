@@ -53,7 +53,11 @@ return {
       'python',
       'swift',
 
+      'cpp',
+      'csv',
       'dockerfile',
+      'editorconfig',
+      'gitignore',
       'racket',
       'regex',
       'zsh',
