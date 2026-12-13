@@ -37,7 +37,13 @@ return {
     -- Customize formatters
     formatters = {
       shfmt = {
-        prepend_args = { '-i', '2', '-ci', '-bn' },
+        -- shfmt ignores .editorconfig when it gets any formatting flag
+        prepend_args = function(_, ctx)
+          if vim.fs.root(ctx.dirname, '.editorconfig') then
+            return {}
+          end
+          return { '-i', '2', '-ci', '-bn' }
+        end,
       },
     },
   },
