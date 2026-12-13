@@ -71,6 +71,12 @@ return {
           return
         end
 
+        -- start() turns off Vim's regex syntax, so without a highlights query
+        -- the buffer would have no highlighting at all.
+        if not vim.treesitter.query.get(lang, 'highlights') then
+          return
+        end
+
         vim.treesitter.start(buf, lang)
 
         vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
