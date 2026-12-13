@@ -4,12 +4,6 @@ return {
   lazy = false,
   build = ':TSUpdate',
   config = function()
-    local install_dir = vim.fn.stdpath('data') .. '/site'
-    vim.opt.runtimepath:append(install_dir)
-
-    local ts = require('nvim-treesitter')
-    ts.setup({ install_dir = install_dir })
-
     -- Parsers to install at startup (no-op if already present)
     -- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
     local ensure_installed = {
@@ -60,7 +54,7 @@ return {
       'swift',
     }
 
-    ts.install(ensure_installed)
+    require('nvim-treesitter').install(ensure_installed)
 
     vim.api.nvim_create_autocmd('FileType', {
       group = vim.api.nvim_create_augroup('treesitter-setup', { clear = true }),
