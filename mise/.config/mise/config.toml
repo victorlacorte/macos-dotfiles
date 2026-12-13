@@ -6,6 +6,7 @@ pandoc = "latest"
 "npm:@tailwindcss/cli" = "4.3.3"
 "npm:corepack" = "latest"
 "npm:serve" = "latest"
+"npm:typescript" = "7"
 
 [settings]
 experimental = true
