@@ -1,5 +1,10 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# Where mise keeps installed tools and their shims. This is mise's default, set
+# explicitly so that the shims on PATH below and mise itself always use the same
+# directory, whatever XDG_DATA_HOME is set to.
+export MISE_DATA_DIR="$HOME/.local/share/mise"
+
 # Path: https://zsh.sourceforge.io/Guide/zshguide02.html, section 2.5.11
 # Zsh-specific: keep only unique entries on path
 #
@@ -14,7 +19,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 # because it assigns the scalar PATH), and it spawns mise on every login.
 typeset -U path
 path=(
-  $HOME/.local/share/mise/shims
+  $MISE_DATA_DIR/shims
   /usr/local/go/bin
   $HOME/.local/bin
   $HOME/coding/macos-dotfiles/scripts
