@@ -21,7 +21,6 @@ return {
     },
   },
   init = function()
-    vim.lsp.enable('sourcekit')
     vim.lsp.enable('tsc')
 
     vim.api.nvim_create_autocmd('LspAttach', {
