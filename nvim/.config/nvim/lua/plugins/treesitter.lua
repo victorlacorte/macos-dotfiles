@@ -52,6 +52,11 @@ return {
       'c_sharp',
       'python',
       'swift',
+
+      'dockerfile',
+      'racket',
+      'regex',
+      'zsh',
     }
 
     require('nvim-treesitter').install(ensure_installed)
