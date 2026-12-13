@@ -79,7 +79,11 @@ return {
 
         vim.treesitter.start(buf, lang)
 
-        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        -- Without an indents query, indentexpr() returns 0 for every line. Keep
+        -- the runtime's indent script instead.
+        if vim.treesitter.query.get(lang, 'indents') then
+          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
         vim.wo[0][0].foldmethod = 'expr'
         vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
         vim.wo[0][0].foldlevel = 99
