@@ -1,4 +1,8 @@
 return {
+  init_options = {
+    -- conform formats CSS with oxfmt
+    provideFormatter = false,
+  },
   settings = {
     css = {
       lint = {

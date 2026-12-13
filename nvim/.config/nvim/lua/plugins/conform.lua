@@ -28,6 +28,10 @@ return {
       json = { 'oxfmt' },
       jsonc = { 'oxfmt' },
 
+      css = { 'oxfmt' },
+      less = { 'oxfmt' },
+      scss = { 'oxfmt' },
+
       javascript = { 'oxfmt' },
       javascriptreact = { 'oxfmt' },
       typescript = { 'oxfmt' },
