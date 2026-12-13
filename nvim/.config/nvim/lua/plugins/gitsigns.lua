@@ -21,7 +21,7 @@ return {
         end
       end, { buf = bufnr, desc = 'Prev hunk' })
 
-      vim.keymap.set('n', '<leader>ph', require('gitsigns').preview_hunk, { buf = bufnr, desc = '[P]review [H]unk' })
+      vim.keymap.set('n', '<leader>ph', gitsigns.preview_hunk, { buf = bufnr, desc = '[P]review [H]unk' })
 
       vim.keymap.set('n', '<leader>vh', function()
         gitsigns.setqflist('all')
