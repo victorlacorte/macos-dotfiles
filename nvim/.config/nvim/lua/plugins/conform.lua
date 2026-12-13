@@ -20,7 +20,8 @@ return {
       go = { 'gofmt' },
       lua = { 'stylua' },
       markdown = { 'oxfmt', 'injected' },
-      json = { 'jq' },
+      json = { 'oxfmt' },
+      jsonc = { 'oxfmt' },
 
       javascript = { 'oxfmt' },
       javascriptreact = { 'oxfmt' },
