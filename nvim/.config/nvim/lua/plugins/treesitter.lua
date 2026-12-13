@@ -67,22 +67,11 @@ return {
       callback = function(ev)
         local buf = ev.buf
         local lang = vim.treesitter.language.get_lang(ev.match)
-        if not lang then
+        if not lang or not vim.treesitter.language.add(lang) then
           return
         end
 
-        if not pcall(vim.treesitter.language.add, lang) then
-          -- Parser not installed: trigger a non-blocking background install.
-          -- Highlighting will work on the next buffer open for this filetype.
-          ts.install({ lang })
-          return
-        end
-
-        -- pcall guards against filetypes where language.add succeeds but no
-        -- usable parser exists (e.g. fzf-lua's "fzf" filetype).
-        if not pcall(vim.treesitter.start, buf, lang) then
-          return
-        end
+        vim.treesitter.start(buf, lang)
 
         vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         vim.wo[0][0].foldmethod = 'expr'
