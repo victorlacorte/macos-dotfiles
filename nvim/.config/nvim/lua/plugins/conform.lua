@@ -6,7 +6,12 @@ return {
     {
       '<leader>f',
       function()
-        require('conform').format({ async = true })
+        require('conform').format({ async = true }, function(err)
+          -- Leave visual mode after formatting a selection, like gq
+          if not err and vim.startswith(vim.api.nvim_get_mode().mode:lower(), 'v') then
+            vim.api.nvim_feedkeys(vim.keycode('<Esc>'), 'n', true)
+          end
+        end)
       end,
       mode = { 'n', 'v' },
       desc = '[F]ormat buffer',
