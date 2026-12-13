@@ -26,6 +26,10 @@ return {
       vim.keymap.set('n', '<leader>vh', function()
         gitsigns.setqflist('all')
       end, { buf = bufnr, desc = '[V]iew hunks' })
+
+      -- On a file with merge or rebase conflicts, this opens a three-way view:
+      -- ours (:2) | working file | theirs (:3)
+      vim.keymap.set('n', '<leader>vc', gitsigns.diffthis, { buf = bufnr, desc = '[V]iew [c]hanges' })
     end,
   },
 }
