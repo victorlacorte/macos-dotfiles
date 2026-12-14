@@ -27,6 +27,8 @@ return {
       markdown = { 'oxfmt', 'injected' },
       json = { 'oxfmt' },
       jsonc = { 'oxfmt' },
+      toml = { 'oxfmt' },
+      yaml = { 'oxfmt' },
 
       -- Not astro: oxfmt returns it unchanged, so it falls back to astro's server
       html = { 'oxfmt' },
