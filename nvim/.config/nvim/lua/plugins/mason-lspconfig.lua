@@ -1,6 +1,5 @@
 return {
   'mason-org/mason-lspconfig.nvim',
-  -- event = 'BufReadPost',
   dependencies = {
     'mason-org/mason.nvim',
     'neovim/nvim-lspconfig',
@@ -27,10 +26,10 @@ return {
   init = function()
     vim.lsp.enable('tsc')
 
-    local highlight_group = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = true })
+    local highlight_group = vim.api.nvim_create_augroup('lsp-highlight', { clear = true })
 
     vim.api.nvim_create_autocmd('LspAttach', {
-      group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
+      group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
       callback = function(event)
         local map = function(keys, func, desc, mode)
           mode = mode or 'n'
@@ -39,21 +38,10 @@ return {
 
         local client = vim.lsp.get_client_by_id(event.data.client_id)
 
-        -- Rename the variable under your cursor.
-        --  Most Language Servers support renaming across files, etc.
         map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame')
-
-        -- Execute a code action, usually your cursor needs to be on top of an error
-        -- or a suggestion from your LSP for this to activate.
         map('<leader>ca', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
-
-        -- Find references for the word under your cursor.
         map('<leader>gr', require('fzf-lua').lsp_references, '[G]oto [R]eferences')
-
-        -- Jump to the definition of the word under your cursor.
-        --  This is where a variable was first declared, or where a function is defined, etc.
-        --  To jump back, press <C-t>.
-
+        -- <C-t> jumps back
         map('<leader>gd', require('fzf-lua').lsp_definitions, '[G]oto [D]efinition')
 
         -- Highlight the other uses of the symbol under the cursor while it rests there
@@ -75,7 +63,7 @@ return {
     })
 
     vim.api.nvim_create_autocmd('LspDetach', {
-      group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
+      group = vim.api.nvim_create_augroup('lsp-detach', { clear = true }),
       callback = function(event)
         -- The detaching client is still listed here. Keep the highlights while
         -- another server provides them.
