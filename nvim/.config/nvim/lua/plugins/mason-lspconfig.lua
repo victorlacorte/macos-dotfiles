@@ -27,6 +27,8 @@ return {
   init = function()
     vim.lsp.enable('tsc')
 
+    local highlight_group = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = true })
+
     vim.api.nvim_create_autocmd('LspAttach', {
       group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
       callback = function(event)
@@ -54,33 +56,36 @@ return {
 
         map('<leader>gd', require('fzf-lua').lsp_definitions, '[G]oto [D]efinition')
 
-        -- The following two autocommands are used to highlight references of the
-        -- word under your cursor when your cursor rests there for a little while.
-        --    See `:help CursorHold` for information about when this is executed
-        --
-        -- When you move your cursor, the highlights will be cleared (the second autocommand).
-        if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
-          local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
+        -- Highlight the other uses of the symbol under the cursor while it rests there
+        if client and client:supports_method('textDocument/documentHighlight', event.buf) then
+          -- Another server may have set these up already
+          vim.api.nvim_clear_autocmds({ group = highlight_group, buf = event.buf })
           vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
             buf = event.buf,
-            group = highlight_augroup,
+            group = highlight_group,
             callback = vim.lsp.buf.document_highlight,
           })
-
           vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
             buf = event.buf,
-            group = highlight_augroup,
+            group = highlight_group,
             callback = vim.lsp.buf.clear_references,
           })
-
-          vim.api.nvim_create_autocmd('LspDetach', {
-            group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
-            callback = function(event2)
-              vim.lsp.buf.clear_references()
-              vim.api.nvim_clear_autocmds({ group = 'kickstart-lsp-highlight', buf = event2.buf })
-            end,
-          })
         end
+      end,
+    })
+
+    vim.api.nvim_create_autocmd('LspDetach', {
+      group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
+      callback = function(event)
+        -- The detaching client is still listed here. Keep the highlights while
+        -- another server provides them.
+        for _, client in ipairs(vim.lsp.get_clients({ bufnr = event.buf, method = 'textDocument/documentHighlight' })) do
+          if client.id ~= event.data.client_id then
+            return
+          end
+        end
+        vim.lsp.util.buf_clear_references(event.buf)
+        vim.api.nvim_clear_autocmds({ group = highlight_group, buf = event.buf })
       end,
     })
   end,
