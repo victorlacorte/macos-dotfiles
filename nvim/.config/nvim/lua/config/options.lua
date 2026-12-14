@@ -51,7 +51,6 @@ vim.o.scrolloff = 10
 
 -- Save undo history
 vim.o.undofile = true
-vim.o.undodir = os.getenv('HOME') .. '/.vim/undodir'
 vim.o.swapfile = false
 
 vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
