@@ -39,7 +39,7 @@ return {
         local client = vim.lsp.get_client_by_id(event.data.client_id)
 
         map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame')
-        map('<leader>ca', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
+        map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
         map('<leader>gr', require('fzf-lua').lsp_references, '[G]oto [R]eferences')
         -- <C-t> jumps back
         map('<leader>gd', require('fzf-lua').lsp_definitions, '[G]oto [D]efinition')

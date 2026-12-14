@@ -2,6 +2,6 @@ return {
   'NeogitOrg/neogit',
   cmd = 'Neogit',
   keys = {
-    { '<leader>gs', '<cmd>Neogit<cr>', desc = 'Neo[g]it [s]how' },
+    { '<leader>gs', '<cmd>Neogit<cr>', desc = '[G]it [s]tatus' },
   },
 }
