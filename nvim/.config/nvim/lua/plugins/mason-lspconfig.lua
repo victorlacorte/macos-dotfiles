@@ -19,6 +19,10 @@ return {
       'tailwindcss',
       'templ',
     },
+    automatic_enable = {
+      -- These servers only format, and conform already runs both tools
+      exclude = { 'oxfmt', 'stylua' },
+    },
   },
   init = function()
     vim.lsp.enable('tsc')
