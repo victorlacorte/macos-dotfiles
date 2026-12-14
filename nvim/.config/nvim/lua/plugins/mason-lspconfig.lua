@@ -43,6 +43,8 @@ return {
         map('<leader>gr', require('fzf-lua').lsp_references, '[G]oto [R]eferences')
         -- <C-t> jumps back
         map('<leader>gd', require('fzf-lua').lsp_definitions, '[G]oto [D]efinition')
+        map('<leader>gi', require('fzf-lua').lsp_implementations, '[G]oto [I]mplementation')
+        map('<leader>gt', require('fzf-lua').lsp_typedefs, '[G]oto [T]ype definition')
 
         -- Highlight the other uses of the symbol under the cursor while it rests there
         if client and client:supports_method('textDocument/documentHighlight', event.buf) then
