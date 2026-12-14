@@ -1,5 +1,3 @@
-local detail = false
-
 return {
   'stevearc/oil.nvim',
   ---@module 'oil'
@@ -14,18 +12,10 @@ return {
       ['gd'] = {
         desc = 'Toggle file detail view',
         callback = function()
-          -- oil refuses to change columns while the buffer has unsaved edits;
-          -- bail out early so `detail` stays in sync with what is shown
-          if vim.bo.modified then
-            vim.notify('Save or discard oil changes before toggling details', vim.log.levels.WARN)
-            return
-          end
-          detail = not detail
-          if detail then
-            require('oil').set_columns({ 'icon', 'permissions', 'size', 'mtime' })
-          else
-            require('oil').set_columns({ 'icon' })
-          end
+          -- Read the columns from oil instead of tracking them here: it refuses
+          -- to change them while any oil buffer has unsaved edits
+          local showing_detail = #require('oil.config').columns > 1
+          require('oil').set_columns(showing_detail and { 'icon' } or { 'icon', 'permissions', 'size', 'mtime' })
         end,
       },
     },
