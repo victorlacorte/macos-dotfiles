@@ -32,6 +32,8 @@ vim.o.inccommand = 'split'
 
 vim.o.scrolloff = 10
 
+vim.o.winborder = 'rounded'
+
 vim.o.undofile = true
 vim.o.swapfile = false
 
@@ -45,7 +47,7 @@ vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
 
 vim.diagnostic.config({
   severity_sort = true,
-  float = { border = 'rounded', source = 'if_many' },
+  float = { source = 'if_many' },
   underline = { severity = vim.diagnostic.severity.ERROR },
   signs = {
     text = {
