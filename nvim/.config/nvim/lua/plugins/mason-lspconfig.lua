@@ -1,10 +1,8 @@
 return {
   'mason-org/mason-lspconfig.nvim',
-  -- event = 'BufReadPost',
   dependencies = {
     'mason-org/mason.nvim',
     'neovim/nvim-lspconfig',
-    { 'j-hui/fidget.nvim', opts = {} },
     'saghen/blink.cmp',
   },
   opts = {
@@ -16,106 +14,68 @@ return {
       'html',
       'jsonls',
       'lua_ls',
-      'marksman',
       'oxlint',
       'tailwindcss',
       'templ',
     },
     automatic_enable = {
-      exclude = { 'ts_ls', 'vtsls' },
+      -- These servers only format, and conform already runs both tools
+      exclude = { 'oxfmt', 'stylua' },
     },
   },
   init = function()
-    local utils = require('lacorte.utils')
-
-    vim.lsp.enable('racket_ls')
-    vim.lsp.enable('sourcekit')
     vim.lsp.enable('tsc')
 
+    local highlight_group = vim.api.nvim_create_augroup('lsp-highlight', { clear = true })
+
     vim.api.nvim_create_autocmd('LspAttach', {
-      group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
+      group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
       callback = function(event)
         local map = function(keys, func, desc, mode)
           mode = mode or 'n'
-          vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+          vim.keymap.set(mode, keys, func, { buf = event.buf, desc = 'LSP: ' .. desc })
         end
 
         local client = vim.lsp.get_client_by_id(event.data.client_id)
 
-        -- Rename the variable under your cursor.
-        --  Most Language Servers support renaming across files, etc.
-        map('<leader>rn', function()
-          local has_tsc = #vim.lsp.get_clients({ bufnr = event.buf, name = 'tsc' }) > 0
-
-          if has_tsc then
-            local old_name = vim.fn.expand('<cword>')
-            if old_name == nil or old_name == '' then
-              return
-            end
-
-            local new_name = vim.fn.input('Rename "' .. old_name .. '" to: ', old_name)
-            if new_name == nil or new_name == '' or new_name == old_name then
-              return
-            end
-
-            utils.rename_current_buffer(old_name, new_name, event.buf)
-            utils.rename_quickfix_buffers(old_name, new_name)
-
-            return
-          end
-
-          return vim.lsp.buf.rename(nil, { bufnr = event.buf })
-        end, '[R]e[n]ame')
-
-        -- Execute a code action, usually your cursor needs to be on top of an error
-        -- or a suggestion from your LSP for this to activate.
-        map('<leader>ca', vim.lsp.buf.code_action, '[G]oto Code [A]ction', { 'n', 'x' })
-
-        -- Find references for the word under your cursor.
+        map('<leader>rn', vim.lsp.buf.rename, '[R]e[n]ame')
+        map('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction', { 'n', 'x' })
         map('<leader>gr', require('fzf-lua').lsp_references, '[G]oto [R]eferences')
-
-        -- Jump to the definition of the word under your cursor.
-        --  This is where a variable was first declared, or where a function is defined, etc.
-        --  To jump back, press <C-t>.
-
-        -- map('<leader>gd', client.name ~= 'ts_ls' and require('fzf-lua').lsp_definitions or function()
-        --   local position_params = vim.lsp.util.make_position_params(0, 'utf-8')
-        --
-        --   client:exec_cmd({
-        --     command = '_typescript.goToSourceDefinition',
-        --     arguments = { vim.api.nvim_buf_get_name(0), position_params.position },
-        --   })
-        -- end, '[G]oto [D]efinition')
-
+        -- <C-t> jumps back
         map('<leader>gd', require('fzf-lua').lsp_definitions, '[G]oto [D]efinition')
+        map('<leader>gi', require('fzf-lua').lsp_implementations, '[G]oto [I]mplementation')
+        map('<leader>gt', require('fzf-lua').lsp_typedefs, '[G]oto [T]ype definition')
 
-        -- The following two autocommands are used to highlight references of the
-        -- word under your cursor when your cursor rests there for a little while.
-        --    See `:help CursorHold` for information about when this is executed
-        --
-        -- When you move your cursor, the highlights will be cleared (the second autocommand).
-        if client and client:supports_method(vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
-          local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
+        -- Highlight the other uses of the symbol under the cursor while it rests there
+        if client and client:supports_method('textDocument/documentHighlight', event.buf) then
+          -- Another server may have set these up already
+          vim.api.nvim_clear_autocmds({ group = highlight_group, buf = event.buf })
           vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
-            buffer = event.buf,
-            group = highlight_augroup,
+            buf = event.buf,
+            group = highlight_group,
             callback = vim.lsp.buf.document_highlight,
           })
-
           vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI' }, {
-            buffer = event.buf,
-            group = highlight_augroup,
+            buf = event.buf,
+            group = highlight_group,
             callback = vim.lsp.buf.clear_references,
           })
-
-          vim.api.nvim_create_autocmd('LspDetach', {
-            group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
-            callback = function(event2)
-              vim.lsp.buf.clear_references()
-              vim.api.nvim_clear_autocmds({ group = 'kickstart-lsp-highlight', buffer = event2.buf })
-            end,
-          })
         end
+      end,
+    })
+
+    vim.api.nvim_create_autocmd('LspDetach', {
+      group = vim.api.nvim_create_augroup('lsp-detach', { clear = true }),
+      callback = function(event)
+        -- The detaching client is still listed here. Keep the highlights while
+        -- another server provides them.
+        for _, client in ipairs(vim.lsp.get_clients({ bufnr = event.buf, method = 'textDocument/documentHighlight' })) do
+          if client.id ~= event.data.client_id then
+            return
+          end
+        end
+        vim.lsp.util.buf_clear_references(event.buf)
+        vim.api.nvim_clear_autocmds({ group = highlight_group, buf = event.buf })
       end,
     })
   end,

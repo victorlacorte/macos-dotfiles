@@ -1,10 +1,12 @@
 [tools]
+neovim = "0.13.0"
 node = "latest"
 pandoc = "latest"
 "npm:@styled/typescript-styled-plugin" = "latest"
 "npm:@tailwindcss/cli" = "4.3.3"
 "npm:corepack" = "latest"
 "npm:serve" = "latest"
+"npm:typescript" = "7"
 
 [settings]
 experimental = true

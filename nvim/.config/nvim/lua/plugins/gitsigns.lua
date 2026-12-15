@@ -11,7 +11,7 @@ return {
         else
           gitsigns.nav_hunk('next')
         end
-      end, { buffer = bufnr, desc = 'Next hunk' })
+      end, { buf = bufnr, desc = 'Next hunk' })
 
       vim.keymap.set('n', '[c', function()
         if vim.wo.diff then
@@ -19,13 +19,17 @@ return {
         else
           gitsigns.nav_hunk('prev')
         end
-      end, { buffer = bufnr, desc = 'Prev hunk' })
+      end, { buf = bufnr, desc = 'Prev hunk' })
 
-      vim.keymap.set('n', '<leader>ph', require('gitsigns').preview_hunk, { buffer = bufnr, desc = '[P]review [H]unk' })
+      vim.keymap.set('n', '<leader>ph', gitsigns.preview_hunk, { buf = bufnr, desc = '[P]review [H]unk' })
 
       vim.keymap.set('n', '<leader>vh', function()
         gitsigns.setqflist('all')
-      end, { buffer = bufnr, desc = '[V]iew hunks' })
+      end, { buf = bufnr, desc = '[V]iew hunks' })
+
+      -- On a file with merge or rebase conflicts, this opens a three-way view:
+      -- ours (:2) | working file | theirs (:3)
+      vim.keymap.set('n', '<leader>vc', gitsigns.diffthis, { buf = bufnr, desc = '[V]iew [c]hanges' })
     end,
   },
 }

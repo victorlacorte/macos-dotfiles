@@ -12,3 +12,10 @@ indent_style = space
 
 [*.{md,mdx}]
 trim_trailing_whitespace = false
+
+[{*.sh,skills,tmux-sessionizer}]
+indent_size = 2
+indent_style = space
+# Read by shfmt
+binary_next_line = true
+switch_case_indent = true

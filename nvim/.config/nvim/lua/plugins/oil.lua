@@ -1,5 +1,3 @@
-local detail = false
-
 return {
   'stevearc/oil.nvim',
   ---@module 'oil'
@@ -8,23 +6,25 @@ return {
     view_options = {
       show_hidden = true,
     },
+    -- Buffer-local to oil buffers. Based on the "Toggle file detail view"
+    -- recipe in oil's doc/recipes.md.
+    keymaps = {
+      ['gd'] = {
+        desc = 'Toggle file detail view',
+        callback = function()
+          -- Read the columns from oil instead of tracking them here: it refuses
+          -- to change them while any oil buffer has unsaved edits
+          local showing_detail = #require('oil.config').columns > 1
+          require('oil').set_columns(showing_detail and { 'icon' } or { 'icon', 'permissions', 'size', 'mtime' })
+        end,
+      },
+    },
   },
   dependencies = { 'nvim-tree/nvim-web-devicons' },
-  -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
+  -- `keys` would otherwise make this lazy, and oil must load at startup to
+  -- take over directory buffers (e.g. `nvim .`).
   lazy = false,
   keys = {
     { '<leader>pv', '<cmd>Oil<CR>', desc = 'Open file view' },
-    {
-      'gd',
-      function()
-        detail = not detail
-        if detail then
-          require('oil').set_columns({ 'icon', 'permissions', 'size', 'mtime' })
-        else
-          require('oil').set_columns({ 'icon' })
-        end
-      end,
-      desc = 'Toggle file detail view',
-    },
   },
 }

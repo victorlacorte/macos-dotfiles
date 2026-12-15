@@ -1,7 +1,6 @@
 -- https://github.com/stevearc/conform.nvim/blob/master/doc/recipes.md#lazy-loading-with-lazynvim
 return {
   'stevearc/conform.nvim',
-  event = { 'BufWritePre' },
   cmd = { 'ConformInfo' },
   keys = {
     {
@@ -9,7 +8,6 @@ return {
       function()
         require('conform').format({ async = true })
       end,
-      mode = { 'n', 'v' },
       desc = '[F]ormat buffer',
     },
   },
@@ -21,7 +19,16 @@ return {
       go = { 'gofmt' },
       lua = { 'stylua' },
       markdown = { 'oxfmt', 'injected' },
-      json = { 'jq' },
+      json = { 'oxfmt' },
+      jsonc = { 'oxfmt' },
+      toml = { 'oxfmt' },
+      yaml = { 'oxfmt' },
+
+      -- Not astro: oxfmt returns it unchanged, so it falls back to astro's server
+      html = { 'oxfmt' },
+      css = { 'oxfmt' },
+      less = { 'oxfmt' },
+      scss = { 'oxfmt' },
 
       javascript = { 'oxfmt' },
       javascriptreact = { 'oxfmt' },
@@ -36,18 +43,15 @@ return {
     },
     -- Customize formatters
     formatters = {
-      oxfmt = {
-        cwd = function(_, ctx)
-          return vim.fs.root(ctx.dirname, { '.oxfmtrc.json' })
-        end,
-      },
       shfmt = {
-        prepend_args = { '-i', '2', '-ci', '-bn' },
+        -- shfmt ignores .editorconfig when it gets any formatting flag
+        prepend_args = function(_, ctx)
+          if vim.fs.root(ctx.dirname, '.editorconfig') then
+            return {}
+          end
+          return { '-i', '2', '-ci', '-bn' }
+        end,
       },
     },
   },
-  -- init = function()
-  --   -- If you want the formatexpr, here is the place to set it
-  --   vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-  -- end,
 }

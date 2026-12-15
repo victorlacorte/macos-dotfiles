@@ -4,12 +4,6 @@ return {
   lazy = false,
   build = ':TSUpdate',
   config = function()
-    local install_dir = vim.fn.stdpath('data') .. '/site'
-    vim.opt.runtimepath:append(install_dir)
-
-    local ts = require('nvim-treesitter')
-    ts.setup({ install_dir = install_dir })
-
     -- Parsers to install at startup (no-op if already present)
     -- https://github.com/nvim-treesitter/nvim-treesitter/blob/main/SUPPORTED_LANGUAGES.md
     local ensure_installed = {
@@ -38,6 +32,7 @@ return {
       'css',
       'javascript',
       'jsdoc',
+      'styled',
       'typescript',
       'tsx',
 
@@ -57,33 +52,41 @@ return {
       'c_sharp',
       'python',
       'swift',
+
+      'cpp',
+      'csv',
+      'dockerfile',
+      'editorconfig',
+      'gitignore',
+      'racket',
+      'regex',
+      'zsh',
     }
 
-    ts.install(ensure_installed)
+    require('nvim-treesitter').install(ensure_installed)
 
     vim.api.nvim_create_autocmd('FileType', {
       group = vim.api.nvim_create_augroup('treesitter-setup', { clear = true }),
       callback = function(ev)
         local buf = ev.buf
         local lang = vim.treesitter.language.get_lang(ev.match)
-        if not lang then
+        if not lang or not vim.treesitter.language.add(lang) then
           return
         end
 
-        if not pcall(vim.treesitter.language.add, lang) then
-          -- Parser not installed: trigger a non-blocking background install.
-          -- Highlighting will work on the next buffer open for this filetype.
-          ts.install({ lang })
+        -- start() turns off Vim's regex syntax, so without a highlights query
+        -- the buffer would have no highlighting at all.
+        if not vim.treesitter.query.get(lang, 'highlights') then
           return
         end
 
-        -- pcall guards against filetypes where language.add succeeds but no
-        -- usable parser exists (e.g. fzf-lua's "fzf" filetype).
-        if not pcall(vim.treesitter.start, buf, lang) then
-          return
-        end
+        vim.treesitter.start(buf, lang)
 
-        vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        -- Without an indents query, indentexpr() returns 0 for every line. Keep
+        -- the runtime's indent script instead.
+        if vim.treesitter.query.get(lang, 'indents') then
+          vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
         vim.wo[0][0].foldmethod = 'expr'
         vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
         vim.wo[0][0].foldlevel = 99

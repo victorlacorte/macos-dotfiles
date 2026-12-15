@@ -11,7 +11,6 @@ return {
   opts = {
     -- Non-lsps i.e. tools are listed here
     ensure_installed = {
-      'eslint_d',
       'oxfmt',
       'shfmt',
       'stylua',
