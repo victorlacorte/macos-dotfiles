@@ -19,8 +19,8 @@ return {
       'templ',
     },
     automatic_enable = {
-      -- These servers only format, and conform already runs both tools
-      exclude = { 'oxfmt', 'stylua' },
+      -- This server only formats, and conform already runs oxfmt
+      exclude = { 'oxfmt' },
     },
   },
   init = function()
