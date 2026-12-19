@@ -13,3 +13,6 @@ uv = "0.14.0"
 
 [settings]
 experimental = true
+
+[hooks]
+postinstall = '"${XDG_CONFIG_HOME:-$HOME/.config}/mise/cache-completions.sh"'

@@ -6,37 +6,13 @@ if [[ -d "${module_path:h}/share/zsh/functions" ]]; then
   fpath=("${module_path:h}/share/zsh/functions" $fpath)
 fi
 
-eval "$(~/.local/bin/mise activate zsh)"
-
-# mise installs no shell completions, so cache the ones its tools generate.
-# A tool's path names its version: regenerate when the path changes.
-() {
-  local dir=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions name args bin stamp
-  [[ -d $dir ]] || mkdir -p $dir
-  fpath=($dir $fpath)
-  while read -r name args; do
-    bin=${commands[$name]}
-    [[ -n $bin ]] || continue
-    stamp=
-    [[ -r $dir/.$name.path ]] && stamp=$(<$dir/.$name.path)
-    [[ -s $dir/_$name && $stamp == $bin ]] && continue
-    if $bin ${=args} >|$dir/_$name.tmp 2>/dev/null; then
-      mv -f $dir/_$name.tmp $dir/_$name
-      print -r -- $bin >|$dir/.$name.path
-    else
-      rm -f $dir/_$name.tmp
-    fi
-  done <<'EOF'
-deno completions zsh
-tree-sitter complete --shell zsh
-uv generate-shell-completion zsh
-uvx --generate-shell-completion zsh
-EOF
-}
+# Completions that mise's postinstall hook caches for its tools
+fpath=(${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions $fpath)
 
 # Zsh completion system
 autoload -Uz compinit && compinit
 
+eval "$(~/.local/bin/mise activate zsh)"
 eval "$(starship init zsh)"
 
 # Stamp each submitted command line with the time it was run. Starship's time
