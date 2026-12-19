@@ -6,9 +6,19 @@ into `$HOME`. `agents` and `etc` have their own steps, see [Agents](docs/agents.
 
 ```sh
 stow --no --verbose --target=$HOME tmux   # dry run, then drop --no
-brew install pinentry-mac tree-sitter-cli fzf
-brew install --cask font-jetbrains-mono   # the font ghostty/ is configured with
 ```
+
+Homebrew installs what `homebrew/.Brewfile` lists, and mise installs the tools in
+`mise/.config/mise/config.toml`, each pinned where its version matters:
+
+```sh
+stow --target=$HOME homebrew mise
+brew bundle --global
+mise install
+```
+
+Refresh the Brewfile with `brew bundle dump --global --force` after installing
+or removing a formula.
 
 ## Local tools
 

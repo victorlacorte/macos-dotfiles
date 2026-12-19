@@ -6,6 +6,9 @@ if [[ -d "${module_path:h}/share/zsh/functions" ]]; then
   fpath=("${module_path:h}/share/zsh/functions" $fpath)
 fi
 
+# Completions that mise's postinstall hook caches for its tools
+fpath=(${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions $fpath)
+
 # Zsh completion system
 autoload -Uz compinit && compinit
 

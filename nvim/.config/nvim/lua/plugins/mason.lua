@@ -13,7 +13,6 @@ return {
     ensure_installed = {
       'oxfmt',
       'shfmt',
-      'stylua',
     },
   },
   config = function(_, opts)

@@ -49,6 +49,12 @@ fi
 
 eval "$(~/.local/bin/mise activate bash)"
 
+# Completions that mise's postinstall hook caches for its tools
+for f in "${XDG_CACHE_HOME:-$HOME/.cache}"/bash/completions/*; do
+  [[ -r $f ]] && . "$f"
+done
+unset f
+
 # if command_exists oh-my-posh; then
 #   eval "$(oh-my-posh init bash --config $HOME/.config/oh-my-posh/themes/takuya-modified.json)"
 # fi

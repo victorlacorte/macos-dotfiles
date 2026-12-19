@@ -1,12 +1,18 @@
 [tools]
+deno = "2.9.9"
 neovim = "0.13.0"
 node = "latest"
 pandoc = "latest"
-"npm:@styled/typescript-styled-plugin" = "latest"
 "npm:@tailwindcss/cli" = "4.3.3"
 "npm:corepack" = "latest"
 "npm:serve" = "latest"
 "npm:typescript" = "7"
+stylua = "2.7.0"
+tree-sitter = "0.27.3"
+uv = "0.14.0"
 
 [settings]
 experimental = true
+
+[hooks]
+postinstall = '"${XDG_CONFIG_HOME:-$HOME/.config}/mise/cache-completions.sh"'

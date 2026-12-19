@@ -58,7 +58,6 @@ return {
       'dockerfile',
       'editorconfig',
       'gitignore',
-      'racket',
       'regex',
       'zsh',
     }
