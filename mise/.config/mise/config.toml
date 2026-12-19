@@ -8,6 +8,7 @@ pandoc = "latest"
 "npm:corepack" = "latest"
 "npm:serve" = "latest"
 "npm:typescript" = "7"
+uv = "0.14.0"
 
 [settings]
 experimental = true
