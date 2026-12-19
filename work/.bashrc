@@ -49,6 +49,35 @@ fi
 
 eval "$(~/.local/bin/mise activate bash)"
 
+# mise installs no shell completions, so cache the ones its tools generate.
+# A tool's path names its version: regenerate when the path changes.
+_cache_mise_completions() {
+  local dir=${XDG_CACHE_HOME:-$HOME/.cache}/bash/completions name args bin stamp
+  [[ -d $dir ]] || mkdir -p "$dir"
+  while read -r name args; do
+    bin=$(type -P "$name") || continue
+    stamp=
+    [[ -r $dir/$name.path ]] && read -r stamp <"$dir/$name.path"
+    if [[ ! -s $dir/$name || $stamp != "$bin" ]]; then
+      if "$bin" $args >"$dir/$name.tmp" 2>/dev/null; then
+        mv -f "$dir/$name.tmp" "$dir/$name"
+        printf '%s\n' "$bin" >"$dir/$name.path"
+      else
+        rm -f "$dir/$name.tmp"
+        continue
+      fi
+    fi
+    . "$dir/$name"
+  done <<'EOF'
+deno completions bash
+tree-sitter complete --shell bash
+uv generate-shell-completion bash
+uvx --generate-shell-completion bash
+EOF
+}
+_cache_mise_completions
+unset -f _cache_mise_completions
+
 # if command_exists oh-my-posh; then
 #   eval "$(oh-my-posh init bash --config $HOME/.config/oh-my-posh/themes/takuya-modified.json)"
 # fi
