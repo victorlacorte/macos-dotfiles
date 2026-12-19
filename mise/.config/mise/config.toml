@@ -1,4 +1,5 @@
 [tools]
+deno = "2.9.9"
 neovim = "0.13.0"
 node = "latest"
 pandoc = "latest"
