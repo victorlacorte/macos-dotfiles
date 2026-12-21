@@ -1,0 +1,82 @@
+{
+  "permissions": {
+    "allow": [
+      "Agent",
+      "mcp__claude_ai_Linear__save_issue",
+      "mcp__claude_ai_Linear__save_comment"
+    ],
+    "deny": [
+      "Artifact",
+      "DesignSync",
+      "EnterPlanMode",
+      "EnterWorktree",
+      "ExitPlanMode",
+      "ExitWorktree",
+      "ListMcpResourcesTool",
+      "NotebookEdit",
+      "PublishPlugin",
+      "PushNotification",
+      "ReadMcpResourceDirTool",
+      "ReadMcpResourceTool",
+      "SavePlugin",
+      "ScheduleWakeup",
+      "SendFeedback",
+      "ShareOnboardingGuide",
+      "mcp__claude_ai_Asana",
+      "mcp__claude_ai_Atlassian",
+      "mcp__claude_ai_BILL",
+      "mcp__claude_ai_Box",
+      "mcp__claude_ai_Canva",
+      "mcp__claude_ai_Claude_Data",
+      "mcp__claude_ai_Claude_Docs",
+      "mcp__claude_ai_Figma",
+      "mcp__claude_ai_Front",
+      "mcp__claude_ai_Google_Docs",
+      "mcp__claude_ai_Google_Sheets",
+      "mcp__claude_ai_Google_Slides",
+      "mcp__claude_ai_Granola",
+      "mcp__claude_ai_Hex",
+      "mcp__claude_ai_Higgsfield_AI",
+      "mcp__claude_ai_HubSpot",
+      "mcp__claude_ai_Intercom",
+      "mcp__claude_ai_Intuit_QuickBooks",
+      "mcp__claude_ai_Lattice",
+      "mcp__claude_ai_Meta_Ads",
+      "mcp__claude_ai_Metaview",
+      "mcp__claude_ai_Mobbin",
+      "mcp__claude_ai_Monarch",
+      "mcp__claude_ai_Noon_AI_Sourcing_Agent",
+      "mcp__claude_ai_Notion",
+      "mcp__claude_ai_Origin_Financial",
+      "mcp__claude_ai_Planhat",
+      "mcp__claude_ai_Ramp",
+      "mcp__claude_ai_Salesforce",
+      "mcp__claude_ai_Stripe",
+      "mcp__claude_ai_Webflow",
+      "mcp__claude_ai_Zendesk_MCP_Bridge",
+      "mcp__claude_ai_monday_com"
+    ]
+  },
+  "deniedMcpServers": [
+    { "serverUrl": "https://gmailmcp.googleapis.com/mcp/v1" },
+    { "serverUrl": "https://calendarmcp.googleapis.com/mcp/v1" },
+    { "serverUrl": "https://drivemcp.googleapis.com/mcp/v1" }
+  ],
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "paper-desktop@paper": true
+  },
+  "extraKnownMarketplaces": {
+    "paper": {
+      "source": {
+        "source": "github",
+        "repo": "paper-design/agent-plugins"
+      }
+    }
+  },
+  "alwaysThinkingEnabled": true,
+  "autoMemoryEnabled": false
+}

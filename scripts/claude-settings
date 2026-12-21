@@ -1,0 +1,69 @@
+#!/bin/sh
+
+# Applies claude/settings.patch.json to ~/.claude/settings.json as an
+# RFC 7386 JSON Merge Patch: objects merge recursively, arrays and scalars
+# in the patch replace the live value, and null deletes a key. Keys the
+# patch does not mention (model, effortLevel, theme, ...) stay local.
+
+set -eu
+
+usage() {
+  cat <<'EOF'
+Usage:
+  claude-settings apply   Merge the patch into the live settings
+  claude-settings check   Show what apply would change; exit 1 on drift
+
+Environment:
+  CLAUDE_SETTINGS  live settings file (default: ~/.claude/settings.json)
+  CLAUDE_PATCH     patch file (default: <repo>/claude/settings.patch.json)
+EOF
+}
+
+script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd) || exit 1
+live=${CLAUDE_SETTINGS:-$HOME/.claude/settings.json}
+patch=${CLAUDE_PATCH:-$script_dir/../claude/settings.patch.json}
+
+merge_patch='
+def merge_patch($p):
+  if ($p | type) == "object" then
+    reduce ($p | to_entries[]) as $e
+      (if type == "object" then . else {} end;
+       if $e.value == null then del(.[$e.key])
+       else .[$e.key] |= merge_patch($e.value) end)
+  else $p end;
+merge_patch($patch[0])
+'
+
+[ "$#" -eq 1 ] || { usage >&2; exit 2; }
+cmd=$1
+case $cmd in
+  apply | check) ;;
+  -h | --help) usage; exit 0 ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+[ -f "$patch" ] || { echo "claude-settings: missing patch $patch" >&2; exit 1; }
+if [ ! -f "$live" ]; then
+  mkdir -p "$(dirname -- "$live")"
+  printf '{}\n' > "$live"
+fi
+
+tmp=$(mktemp "$live.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+jq --indent 2 --slurpfile patch "$patch" "$merge_patch" "$live" > "$tmp"
+
+if jq -e --slurpfile a "$live" --slurpfile b "$tmp" -n '$a == $b' > /dev/null; then
+  echo "claude-settings: $live is up to date"
+  exit 0
+fi
+
+diff -u "$live" "$tmp" || true
+
+if [ "$cmd" = check ]; then
+  exit 1
+fi
+
+cp -p "$live" "$live.bak"
+mv "$tmp" "$live"
+trap - EXIT
+echo "claude-settings: applied (previous copy in $live.bak)"

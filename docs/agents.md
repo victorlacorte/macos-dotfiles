@@ -33,6 +33,37 @@ stow again from the new checkout. Client-specific values such as project trust
 belong in the private `~/.codex/config.toml`, which this repository does not
 manage. `agents/.codex/AGENTS.md` documents the plan handoff workflow.
 
+## Claude Code settings
+
+`~/.claude/settings.json` mixes intentional configuration with state that
+Claude Code writes itself (`/model`, `/effort`, `/config`, "always allow"), so
+it is not stowed. `claude/settings.patch.json` holds the versioned part as an
+RFC 7386 JSON Merge Patch:
+
+```sh
+make claude-settings-check  # show drift, exit 1 if apply would change anything
+make claude-settings        # apply; the previous file is kept as settings.json.bak
+```
+
+Objects merge recursively, arrays and scalars in the patch replace the live
+value, and `null` deletes a key. Keys the patch does not mention, such as
+`model`, `effortLevel`, `modelSettings`, `theme`, and `tui`, stay local.
+
+Arrays are owned by the patch, so an entry added from the UI (for example an
+"always allow" rule in `permissions.allow`) shows up as drift in
+`make claude-settings-check` and is removed by the next apply. Copy it into the
+patch first if it should stay.
+
+Tools and claude.ai connectors that were never called are hidden through
+`permissions.deny`. A bare `mcp__<server>` rule hides every tool of that
+server. To count tool calls across session transcripts:
+
+```sh
+find ~/.claude/projects -name '*.jsonl' -print0 | xargs -0 cat \
+  | jq -r 'select(.type=="assistant") | .message.content[]? | select(.type=="tool_use") | .name' \
+  | sort | uniq -c | sort -rn
+```
+
 ## Claude Code MCP servers
 
 Claude Code does not read MCP servers from `~/.claude/settings.json`. User
