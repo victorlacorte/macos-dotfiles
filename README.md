@@ -25,11 +25,14 @@ or removing a formula.
 Go 1.22 or newer is required. From the repository root:
 
 ```sh
-make install-agent-picker install-tmux-snapshot   # into ~/.local/bin
+make install-tmux-snapshot   # into ~/.local/bin
 make test
 ```
 
-Binaries are local build artifacts. Re-run the targets after updating.
+Binaries are local build artifacts. Re-run the install target after updating.
+
+The agent picker lives in its own repository, see
+[agent-picker](https://github.com/victorlacorte/agent-picker) to install it.
 
 ## Guides
 
