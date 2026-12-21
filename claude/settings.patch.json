@@ -12,16 +12,19 @@
       "EnterWorktree",
       "ExitPlanMode",
       "ExitWorktree",
+      "ListAgents",
       "ListMcpResourcesTool",
       "NotebookEdit",
       "PublishPlugin",
       "PushNotification",
       "ReadMcpResourceDirTool",
       "ReadMcpResourceTool",
+      "ReportFindings",
       "SavePlugin",
       "ScheduleWakeup",
       "SendFeedback",
       "ShareOnboardingGuide",
+      "Workflow",
       "mcp__claude_ai_Asana",
       "mcp__claude_ai_Atlassian",
       "mcp__claude_ai_BILL",
@@ -60,7 +63,9 @@
   "deniedMcpServers": [
     { "serverUrl": "https://gmailmcp.googleapis.com/mcp/v1" },
     { "serverUrl": "https://calendarmcp.googleapis.com/mcp/v1" },
-    { "serverUrl": "https://drivemcp.googleapis.com/mcp/v1" }
+    { "serverUrl": "https://drivemcp.googleapis.com/mcp/v1" },
+    { "serverUrl": "https://api.anthropic.com/api/dashboards/mcp" },
+    { "serverUrl": "https://api.anthropic.com/v1/pages/mcp" }
   ],
   "statusLine": {
     "type": "command",
