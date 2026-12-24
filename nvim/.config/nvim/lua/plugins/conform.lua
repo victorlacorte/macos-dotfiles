@@ -43,6 +43,16 @@ return {
     },
     -- Customize formatters
     formatters = {
+      oxfmt = {
+        -- Unwrap Markdown in projects without an oxfmt config. Only Markdown,
+        -- because proseWrap also joins multi-line YAML values
+        prepend_args = function(self, ctx)
+          if vim.bo[ctx.buf].filetype ~= 'markdown' or self:cwd(ctx) then
+            return {}
+          end
+          return { '--config', vim.fn.stdpath('config') .. '/oxfmt.json' }
+        end,
+      },
       shfmt = {
         -- shfmt ignores .editorconfig when it gets any formatting flag
         prepend_args = function(_, ctx)
