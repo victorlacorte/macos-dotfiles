@@ -50,7 +50,7 @@ return {
           if vim.bo[ctx.buf].filetype ~= 'markdown' or self:cwd(ctx) then
             return {}
           end
-          return { '--config', vim.fn.stdpath('config') .. '/oxfmt.json' }
+          return { '--config', vim.fn.stdpath('config') .. '/.oxfmtrc.json' }
         end,
       },
       shfmt = {
