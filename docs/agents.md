@@ -122,3 +122,13 @@ would otherwise list twice.
 find "$HOME/.agents/skills" -maxdepth 1 -type l ! -exec test -e {} \; -print -delete
 skills install --all
 ```
+
+## skilt
+
+The `skilt` package holds the catalog, lockfile and patches of [skilt](https://github.com/victorlacorte/skilt), which reads them from `~/.config/skilt`. `skilt sync` writes `catalog.lock.json` into the package, so commit it with the catalog.
+
+```sh
+stow --no --verbose --target=$HOME skilt   # dry run, then drop --no
+```
+
+Until the [switch to skilt](https://github.com/victorlacorte/skilt/issues/4), `scripts/skills` manages `~/.agents/skills` and the links in `~/.claude/skills`, so run only `skilt sync --dry-run`.
