@@ -13,7 +13,7 @@ indent_style = space
 [*.{md,mdx}]
 trim_trailing_whitespace = false
 
-[{*.sh,skills,tmux-sessionizer}]
+[{*.sh,tmux-sessionizer}]
 indent_size = 2
 indent_style = space
 # Read by shfmt
