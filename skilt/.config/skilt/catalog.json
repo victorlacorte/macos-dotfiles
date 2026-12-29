@@ -1,0 +1,21 @@
+{
+  "cursor/plugins": {
+    "ref": "main",
+    "skills": {
+      "unslop": "pstack/skills/unslop"
+    }
+  },
+  "github/gh-stack": {
+    "skills": {
+      "gh-stack": "skills/gh-stack"
+    }
+  },
+  "mattpocock/skills": {
+    "skills": {
+      "code-review": "skills/engineering/code-review",
+      "domain-modeling": "skills/engineering/domain-modeling",
+      "grill-with-docs": "skills/engineering/grill-with-docs",
+      "grilling": "skills/productivity/grilling"
+    }
+  }
+}

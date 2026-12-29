@@ -1,0 +1,51 @@
+{
+  "cursor/plugins": {
+    "ref": "main",
+    "resolvedRef": "refs/heads/main",
+    "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+    "skills": {
+      "unslop": {
+        "path": "pstack/skills/unslop",
+        "patches": [
+          {
+            "name": "0001-codex-metadata.patch",
+            "sha256": "32f99a6e970e2480548499b6ba035daaed433a5ebaf7517353e00b97e74ee1e8"
+          }
+        ],
+        "digest": "sha256:b164224944528d3669f01a4fa526eb102823152e034c233bc227f856304c6a9c"
+      }
+    }
+  },
+  "github/gh-stack": {
+    "resolvedRef": "refs/tags/v0.3.0",
+    "commit": "2a49e6751238633db504655d8a8eba3e433e827d",
+    "skills": {
+      "gh-stack": {
+        "path": "skills/gh-stack",
+        "digest": "sha256:c2f432d7470b4d85bb9bf09e8469abea16772d84ddce1a8545eca6c54ae80505"
+      }
+    }
+  },
+  "mattpocock/skills": {
+    "resolvedRef": "refs/tags/v1.3.2",
+    "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+    "skills": {
+      "code-review": {
+        "path": "skills/engineering/code-review",
+        "digest": "sha256:695e432e8bda47ddb14dec7d62c292a1e0bd5900bda6b1a2b17eaac05ab68420"
+      },
+      "domain-modeling": {
+        "path": "skills/engineering/domain-modeling",
+        "digest": "sha256:3cce9b0f531d6bc812f2f145c23d26660a629811667d50603db15e0805c1c664"
+      },
+      "grill-with-docs": {
+        "path": "skills/engineering/grill-with-docs",
+        "digest": "sha256:69a655c397221c576b89c46e7747998b3e92c43aaba591513f471ba470c86b03"
+      },
+      "grilling": {
+        "path": "skills/productivity/grilling",
+        "digest": "sha256:05425f4bc0357f54b610a9d515ed43bf0ceb62602e9f96b851be5cb1cd184b27"
+      }
+    }
+  }
+}
