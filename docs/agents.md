@@ -131,4 +131,4 @@ The `skilt` package holds the catalog, lockfile and patches of [skilt](https://g
 stow --no --verbose --target=$HOME skilt   # dry run, then drop --no
 ```
 
-Until the [switch to skilt](https://github.com/victorlacorte/skilt/issues/4), `scripts/skills` still manages `~/.agents/skills`. Only one of the two tools should write there, so pass `--dry-run` to `skilt sync` until then.
+Until the [switch to skilt](https://github.com/victorlacorte/skilt/issues/4), `scripts/skills` manages `~/.agents/skills` and the links in `~/.claude/skills`, so run only `skilt sync --dry-run`.
