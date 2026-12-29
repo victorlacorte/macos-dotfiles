@@ -48,9 +48,11 @@ Remove a server with `claude mcp remove chrome-devtools --scope user`.
 
 [skilt](https://github.com/victorlacorte/skilt) installs upstream skills into `~/.agents/skills`, which Codex and Cursor read, and links them into `~/.claude/skills` for Claude Code. The `skilt` package holds its catalog, lockfile and patches. See the skilt README for the catalog format, patching and everything else not covered here.
 
+Authored skills (such as `orchestrate`) live in a separate skills repository, which links them into `~/.agents/skills` and `~/.claude/skills`. They are not in the catalog, and skilt leaves them alone.
+
 ### New machine
 
-skilt needs Go and Git. Install it into `~/.local/bin`, stow the package, which skilt reads from `~/.config/skilt`, then preview and apply:
+skilt needs Go and Git. Install it into `~/.local/bin`, stow the package so that `~/.config/skilt` leads to it, then preview and apply:
 
 ```sh
 GOBIN="$HOME/.local/bin" go install github.com/victorlacorte/skilt/cmd/skilt@latest
@@ -70,8 +72,8 @@ skilt doctor          # report references between skills that may be broken
 
 To add or remove a skill, edit `skilt/.config/skilt/catalog.json` and run `skilt sync`. `sync` and `upgrade` show their plan and ask before changing the lockfile or a skill, and `--dry-run` stops at the plan. Both write `catalog.lock.json` into this repository through the stowed link, so commit it, along with any change to the catalog or patches.
 
-Authored skills (such as `orchestrate`) live in a separate skills repository, which links them into `~/.agents/skills` and `~/.claude/skills`. They are not in the catalog, and skilt leaves them alone.
-
 ### Changing a skill
 
-Do not edit an installed skill, because `sync` replaces the edited copy. [Patch it](https://github.com/victorlacorte/skilt#patching-a-skill) instead. For example, to keep a skill out of automatic use, set `disable-model-invocation: true` in `SKILL.md` (Claude Code and Cursor) or `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The [unslop patch](../skilt/.config/skilt/patches/unslop/0001-codex-metadata.patch) does the latter.
+Do not edit an installed skill, because the next `sync` offers to replace the edited copy. [Patch it](https://github.com/victorlacorte/skilt#patching-a-skill) instead.
+
+Every installed skill is visible to Claude Code, Codex and Cursor. To keep one out of automatic use, add a patch that sets `disable-model-invocation: true` in `SKILL.md` (Claude Code and Cursor) or `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The [unslop patch](../skilt/.config/skilt/patches/unslop/0001-codex-metadata.patch) does the latter.
