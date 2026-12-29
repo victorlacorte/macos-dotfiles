@@ -1,24 +1,18 @@
 {
-  "cursor/plugins": {
-    "ref": "main",
-    "resolvedRef": "refs/heads/main",
-    "commit": "6e5454d3122958dd6a90e7299668a37cf2440ec3",
+  "https://github.com/cursor/plugins": {
+    "resolvedRef": "HEAD",
+    "commit": "21a2ea88a5d73022a8f8079f6a710399e343113b",
     "skills": {
       "unslop": {
         "path": "pstack/skills/unslop",
-        "patches": [
-          {
-            "name": "0001-codex-metadata.patch",
-            "sha256": "32f99a6e970e2480548499b6ba035daaed433a5ebaf7517353e00b97e74ee1e8"
-          }
-        ],
+        "patch": "sha256:32f99a6e970e2480548499b6ba035daaed433a5ebaf7517353e00b97e74ee1e8",
         "digest": "sha256:b164224944528d3669f01a4fa526eb102823152e034c233bc227f856304c6a9c"
       }
     }
   },
-  "github/gh-stack": {
-    "resolvedRef": "refs/tags/v0.3.0",
-    "commit": "2a49e6751238633db504655d8a8eba3e433e827d",
+  "https://github.com/github/gh-stack": {
+    "resolvedRef": "HEAD",
+    "commit": "80b6d6e910cc1b7eaa26b961d7721ade21084fed",
     "skills": {
       "gh-stack": {
         "path": "skills/gh-stack",
@@ -26,17 +20,13 @@
       }
     }
   },
-  "mattpocock/skills": {
-    "resolvedRef": "refs/tags/v1.3.2",
-    "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+  "https://github.com/mattpocock/skills": {
+    "resolvedRef": "HEAD",
+    "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
     "skills": {
-      "code-review": {
-        "path": "skills/engineering/code-review",
-        "digest": "sha256:695e432e8bda47ddb14dec7d62c292a1e0bd5900bda6b1a2b17eaac05ab68420"
-      },
       "domain-modeling": {
         "path": "skills/engineering/domain-modeling",
-        "digest": "sha256:3cce9b0f531d6bc812f2f145c23d26660a629811667d50603db15e0805c1c664"
+        "digest": "sha256:b106311eaa280ab9de293f4f78f35f918611a424b3aaaaf589e2fb6b813fdfe3"
       },
       "grill-with-docs": {
         "path": "skills/engineering/grill-with-docs",
@@ -44,7 +34,7 @@
       },
       "grilling": {
         "path": "skills/productivity/grilling",
-        "digest": "sha256:05425f4bc0357f54b610a9d515ed43bf0ceb62602e9f96b851be5cb1cd184b27"
+        "digest": "sha256:e9b016e741ed986dffabae4943623bbbb1195d1c2540058a4fd0569922c0f49d"
       }
     }
   }
