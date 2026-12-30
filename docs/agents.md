@@ -66,7 +66,7 @@ skilt sync
 ```sh
 skilt status          # compare installed skills with the lockfile, offline
 skilt sync            # make installed skills and links match the catalog
-skilt upgrade --all   # move to newer upstream commits (or name OWNER/REPO)
+skilt upgrade --all   # move to newer upstream commits (or name https://github.com/OWNER/REPO)
 skilt doctor          # report references between skills that may be broken
 ```
 
@@ -74,6 +74,6 @@ To add or remove a skill, edit `skilt/.config/skilt/catalog.json` and run `skilt
 
 ### Changing a skill
 
-Do not edit an installed skill, because the next `sync` offers to replace the edited copy. [Patch it](https://github.com/victorlacorte/skilt#patching-a-skill) instead.
+Do not edit an installed skill, because the next `sync` offers to replace the edited copy. [Patch it](https://github.com/victorlacorte/skilt/blob/main/docs/patching.md) instead.
 
-Every installed skill is visible to Claude Code, Codex and Cursor. To keep one out of automatic use, add a patch that sets `disable-model-invocation: true` in `SKILL.md` (Claude Code and Cursor) or `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The [unslop patch](../skilt/.config/skilt/patches/unslop/0001-codex-metadata.patch) does the latter.
+Every installed skill is visible to Claude Code, Codex and Cursor. To keep one out of automatic use, add a patch that sets `disable-model-invocation: true` in `SKILL.md` (Claude Code and Cursor) or `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The [unslop patch](../skilt/.config/skilt/patches/unslop.patch) does the latter.
