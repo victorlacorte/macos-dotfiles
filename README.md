@@ -2,7 +2,7 @@
 
 Each top-level config directory (`git`, `tmux`, `nvim`, `zsh`, ...) is a
 [GNU Stow](https://www.gnu.org/software/stow/) package. Stow the ones you want
-into `$HOME`. `agents` and `etc` have their own steps, see [Agents](docs/agents.md):
+into `$HOME`. `agents`, `etc` and `skilt` have their own steps, see [Agents](docs/agents.md):
 
 ```sh
 stow --no --verbose --target=$HOME tmux   # dry run, then drop --no
